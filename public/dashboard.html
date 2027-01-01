@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="My dashboard.">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="robots" content="noindex, nofollow">
+<title>My Dashboard – CampusIQ</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div id="site-header"></div>
+<div class="wrap section">
+  <div class="sec-head"><h2><span class="bar"></span>My Dashboard</h2><span id="who"></span></div>
+  <div class="dash-grid">
+    <div class="side">
+      <a href="#shortlist" data-v="shortlist" class="active">♥ My Shortlist</a>
+      <a href="#reviews" data-v="reviews">✍ My Reviews</a>
+      <a href="#questions" data-v="questions">❓ My Questions</a>
+      <a href="/compare.html">⚖ Compare</a>
+      <a href="/admin.html" id="adminLink" style="display:none">🛠 Admin Panel</a>
+    </div>
+    <div id="dbox"></div>
+  </div>
+</div>
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

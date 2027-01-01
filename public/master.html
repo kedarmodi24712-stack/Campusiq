@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Campus IQ Master — free AI counselor for Class 12 Science & Commerce. Chat or speak in English, Hinglish or Hindi.">
+<meta name="theme-color" content="#0b2a4a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusIQ">
+<meta name="twitter:card" content="summary">
+<title>Campus IQ Master – AI Counselor</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div id="site-header"></div>
+<div class="master-hero"><div class="wrap">
+  <h1>🎓 Campus IQ Master</h1>
+  <p>Your AI counselor for life after Class 12 — trained on 190+ Science &amp; Commerce colleges across India, USA, UK, Australia &amp; UAE. Chat, speak 🎤, or switch to Hinglish / हिंदी.</p>
+  <div class="langrow" id="pLang">
+    <button data-l="en" class="on">English</button><button data-l="hinglish">Hinglish</button><button data-l="hindi">हिंदी</button>
+  </div>
+</div></div>
+<div class="wrap section">
+  <div class="prompt-grid" id="prompts">
+    <button>🔬 Best BTech colleges in Gujarat under ₹2L?</button>
+    <button>💼 Compare SRCC vs Christ University</button>
+    <button>📊 I scored 92 percentile in JEE Main — options?</button>
+    <button>🇺🇸 Study computer science in USA under ₹40L</button>
+    <button>💰 Fees of BITS Pilani + placements</button>
+    <button>🧭 Confused? Take the Stream Quiz</button>
+  </div>
+  <div class="bigchat">
+    <div class="m-body" id="pBody"></div>
+    <div class="m-chips" id="pChips"></div>
+    <form class="m-input" id="pForm"><input id="pText" placeholder="Ask or 🎤 speak…" autocomplete="off"><button type="button" id="pMic" title="Voice input">🎤</button><button>➤</button></form>
+  </div>
+  <div class="disc">🎓 Master gives guidance from CampusIQ's verified college data. Fees &amp; cutoffs are indicative — verify officially before applying.</div>
+</div>
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script>
+const pLang = () => localStorage.getItem('masterLang') || 'en';
+let PCHIPS = [], PLAST = [];
+function pMd(s){let h=esc(s);h=h.replace(/\[([^\]]+)\]\((\/[^)]+)\)/g,'<a href="$2">$1</a>');h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/_([^_\n]+?)_/g,'<i>$1</i>');return h.replace(/\n/g,'<br>');}
+function pAdd(role, html){
+  const d=document.createElement('div');d.className='m-msg '+role;
+  d.innerHTML=(role==='ai'?'<div class="m-ava sm">🎓</div>':'')+'<div class="m-bubble">'+html+'</div>';
+  document.getElementById('pBody').appendChild(d);
+  document.getElementById('pBody').scrollTop=1e9;return d;
+}
+function pChips(arr){PCHIPS=arr||[];document.getElementById('pChips').innerHTML=PCHIPS.map((c,i)=>'<button data-p="'+i+'">'+esc(c)+'</button>').join('');}
+function pCards(list){
+  if(!list||!list.length)return'';
+  PLAST=list;
+  return '<div class="m-cards">'+list.map((c,i)=>'<div class="m-card"><a href="/college/'+c.slug+'"><b>'+esc(c.name)+'</b></a>'+
+  '<small>📍 '+esc(c.city)+', '+esc(c.country)+' · ★ '+c.rating+' · Tier '+c.tier+'</small>'+
+  '<small class="fee">'+esc(c.fee_display||'')+'</small>'+
+  '<div><a href="/college/'+c.slug+'">View →</a> · <a href="#" data-pc="'+i+'">⚖ Compare</a></div></div>').join('')+'</div>';
+}
+async function pSend(q){
+  q=(q||document.getElementById('pText').value).trim();if(!q)return;
+  document.getElementById('pText').value='';
+  pAdd('user',esc(q));pChips([]);
+  const ty=pAdd('ai','<span class="m-typing"><i></i><i></i><i></i></span>');
+  try{
+    const out=await api('/api/ai/chat',{method:'POST',body:JSON.stringify({message:q,lang:pLang()})});
+    trackEvent('ai_chat',{lang:pLang()});
+    ty.querySelector('.m-bubble').innerHTML=pMd(out.reply)+pCards(out.colleges);
+    document.getElementById('pBody').scrollTop=1e9;pChips(out.suggestions||[]);
+  }catch(e){ty.querySelector('.m-bubble').textContent='My brain froze for a second 🧠 — please ask again!';}
+}
+document.getElementById('pForm').onsubmit=e=>{e.preventDefault();pSend();};
+document.getElementById('pChips').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)pSend(PCHIPS[Number(b.dataset.p)]);});
+document.getElementById('pBody').addEventListener('click',e=>{const a=e.target.closest('a[data-pc]');if(!a)return;e.preventDefault();const c=PLAST[Number(a.dataset.pc)];if(c)toggleCompare(c.id,c.name);});
+document.querySelectorAll('#prompts button').forEach(b=>b.onclick=()=>{const t=b.textContent;if(t.includes('Stream Quiz'))location.href='/quiz.html';else pSend(t);});
+document.querySelectorAll('#pLang button').forEach(b=>{
+  b.classList.toggle('on',b.dataset.l===pLang());
+  b.onclick=()=>{localStorage.setItem('masterLang',b.dataset.l);document.querySelectorAll('#pLang button').forEach(x=>x.classList.toggle('on',x===b));
+    const notes={en:'Language set to English. 👍',hinglish:'Ab se main Hinglish mein jawab dunga! 👍',hindi:'अब से मैं हिंदी में जवाब दूंगा! 👍'};
+    pAdd('ai',notes[b.dataset.l]);};
+});
+(function mic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const b=document.getElementById('pMic');
+  if(!SR){b.style.display='none';return;}
+  let rec=null;
+  b.onclick=()=>{if(rec){rec.stop();return;}rec=new SR();rec.lang=pLang()==='en'?'en-IN':'hi-IN';b.classList.add('rec');b.textContent='🔴';
+    rec.onresult=e=>{document.getElementById('pText').value=e.results[0][0].transcript;pSend();};
+    const done=()=>{rec=null;b.classList.remove('rec');b.textContent='🎤';};rec.onend=done;rec.onerror=done;
+    try{rec.start();}catch(err){done();}};
+})();
+(async function(){await loadMe();renderHeader('ai');renderFooter();
+pAdd('ai','Namaste! 🙏 I\'m <b>Campus IQ Master</b>. Pick a prompt above, <b>speak</b> 🎤, or type your own — e.g. <b>"BBA in Ahmedabad under 1.5 lakh"</b>.');
+pChips(['Top Tier-1 science colleges','Best commerce colleges','Take the stream quiz','Study in UK']);
+const q=new URLSearchParams(location.search).get('q');if(q)pSend(q);})();
+</script>
+</body>
+</html>

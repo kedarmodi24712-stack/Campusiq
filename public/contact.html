@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Contact CampusIQ — counselling help, college data corrections, admissions & partnerships.">
+<meta name="theme-color" content="#0b2a4a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusIQ">
+<meta name="twitter:card" content="summary">
+<title>Contact Us – CampusIQ</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div id="site-header"></div>
+<div class="wrap section">
+  <div class="sec-head"><h2><span class="bar"></span>📩 Contact Us</h2></div>
+  <div class="contact-grid">
+    <div class="panel">
+      <h3>Send us a message</h3>
+      <p style="color:var(--mut);font-size:13.5px">College data correction? Counselling question? Partnership? We reply within 1–2 days.</p>
+      <div class="err" id="cerr"></div><div class="okmsg" id="cok"></div>
+      <div class="frow">
+        <div class="field"><label>Your name *</label><input id="cName" placeholder="Aarav Shah"></div>
+        <div class="field"><label>Email *</label><input id="cEmail" type="email" placeholder="you@example.com"></div>
+      </div>
+      <div class="field"><label>Message *</label><textarea id="cMsg" style="min-height:130px" placeholder="How can we help?"></textarea></div>
+      <button class="btn primary" id="cBtn" onclick="sendMsg()">Send Message →</button>
+    </div>
+    <div class="contact-side">
+      <h4>📧 Email</h4><a href="mailto:kedarmodi24712@gmail.com">kedarmodi24712@gmail.com</a>
+      <h4>📍 Based in</h4>Ahmedabad, Gujarat, India
+      <h4>⏱ Response time</h4>Usually within 1–2 working days
+      <h4>🎓 Quick help</h4><a href="/master.html">Ask Campus IQ Master (AI)</a><br><a href="/qa.html">Q&A Forum</a><br><a href="/quiz.html">Stream Quiz</a>
+    </div>
+  </div>
+</div>
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script>
+async function sendMsg(){
+  const btn=document.getElementById('cBtn');btn.disabled=true;
+  try{
+    await api('/api/contact',{method:'POST',body:JSON.stringify({name:cName.value,email:cEmail.value,message:cMsg.value})});
+    showOk('cok','Message sent! We will get back to you within 1–2 days. 🙏');
+    document.getElementById('cerr').style.display='none';
+    cName.value=cEmail.value=cMsg.value='';
+    trackEvent('contact_submit');
+  }catch(e){showErr('cerr',e.message);}
+  btn.disabled=false;
+}
+(async function(){await loadMe();renderHeader('');renderFooter();})();
+</script>
+</body>
+</html>

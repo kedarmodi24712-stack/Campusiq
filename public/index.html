@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Find 190+ Science & Commerce colleges in India, USA, UK, Australia & UAE. Compare fees, cutoffs, placements, reviews. Free AI counselor + stream quiz after Class 12.">
+<meta name="theme-color" content="#0b2a4a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusIQ">
+<meta name="twitter:card" content="summary">
+<title>CampusIQ – Find Science & Commerce Colleges in India, USA, UK, Australia, UAE</title>
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CampusIQ","alternateName":"CampusIQ Shiksha Guide","url":"/","potentialAction":{"@type":"SearchAction","target":"/?search={query}","query-input":"required name=query"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CampusIQ","description":"College discovery for Class 12 Science & Commerce in India, USA, UK, Australia & UAE."}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="wrap">
+  <h1>After Class 12? Find your <em>perfect college</em> — India &amp; abroad.</h1>
+  <p>Compare 190+ Science &amp; Commerce colleges across Tier 1 → Tier 3, plus universities in USA, UK, Australia &amp; UAE. Fees, cutoffs, placements, reviews &amp; Q&amp;A — like Shiksha, made personal.</p>
+  <form class="herosearch" onsubmit="return heroGo(event)">
+    <input id="heroQ" placeholder="Try: IIT Delhi, BBA in Ahmedabad, MBA… no — B.Com, SAT, Dubai…">
+    <button>Search</button>
+  </form>
+  <div style="margin-top:14px"><a href="/master.html" class="btn primary" style="font-size:15px">🎓 Ask Campus IQ Master — AI Counselor</a></div>
+  <div class="chips">Popular:
+    <a href="/?search=IIT">IIT</a><a href="/?search=BBA">BBA</a><a href="/?search=Ahmedabad">Ahmedabad</a>
+    <a href="/?search=CUET">CUET colleges</a><a href="/?search=NEET">NEET / MBBS</a>
+    <a href="/?region=usa">Study in USA</a><a href="/?region=uae">Study in Dubai</a>
+  </div>
+  <div class="stats" id="heroStats"></div>
+</div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<div class="wrap section">
+  <div class="sec-head"><h2><span class="bar"></span>Explore Colleges</h2><a href="/compare.html">⚖️ Compare (select up to 4)</a></div>
+  <div class="streamtabs" id="streamTabs">
+    <button data-s="science">🔬 Science</button>
+    <button data-s="commerce">💼 Commerce</button>
+    <button data-s="">🌐 All Streams</button>
+  </div>
+  <div class="cols">
+    <aside class="filters">
+      <h3>Search</h3>
+      <input type="text" id="fSearch" placeholder="College / city / exam">
+      <h3>Tier</h3>
+      <label><input type="checkbox" name="tier" value="1"> Tier 1 – Elite</label>
+      <label><input type="checkbox" name="tier" value="2"> Tier 2 – Established</label>
+      <label><input type="checkbox" name="tier" value="3"> Tier 3 – Emerging / Budget</label>
+      <h3>Destination</h3>
+      <label><input type="checkbox" name="region" value="india"> 🇮🇳 India</label>
+      <label><input type="checkbox" name="region" value="usa"> 🇺🇸 USA</label>
+      <label><input type="checkbox" name="region" value="uk"> 🇬🇧 UK</label>
+      <label><input type="checkbox" name="region" value="australia"> 🇦🇺 Australia</label>
+      <label><input type="checkbox" name="region" value="uae"> 🇦🇪 UAE</label>
+      <h3>City</h3><input type="text" id="fCity" placeholder="e.g. Ahmedabad, Mumbai">
+      <h3>Budget (max / year)</h3>
+      <select id="fBudget">
+        <option value="">Any budget</option>
+        <option value="50000">Under ₹50K</option>
+        <option value="200000">Under ₹2L</option>
+        <option value="500000">Under ₹5L</option>
+        <option value="2500000">Under ₹25L</option>
+      </select>
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn primary block" onclick="applyFilters()">Apply</button>
+        <button class="btn" onclick="resetFilters()">Reset</button>
+      </div>
+    </aside>
+    <div>
+      <div class="toolbar"><span class="count" id="count"></span>
+        <select id="sort" onchange="applyFilters()">
+          <option value="rating">Sort: Top Rated</option>
+          <option value="tier">Sort: Tier 1 first</option>
+          <option value="fees_low">Sort: Fees low → high</option>
+          <option value="fees_high">Sort: Fees high → low</option>
+          <option value="name">Sort: Name A–Z</option>
+        </select>
+      </div>
+      <div class="grid" id="results"></div>
+      <div style="text-align:center;margin-top:16px"><button class="btn" id="moreBtn" onclick="loadMore()">Load more</button></div>
+    </div>
+  </div>
+  <div class="disc">⚠️ <b>Please note:</b> fees, cutoffs &amp; salary figures marked * are indicative planning estimates for 2026–27. Always confirm on the official college website before applying.</div>
+</div>
+
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

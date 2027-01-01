@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Question & answers on CampusIQ Q&A forum.">
+<meta name="theme-color" content="#0b2a4a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusIQ">
+<meta name="twitter:card" content="summary">
+<title>Question – CampusIQ</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div id="site-header"></div>
+<div class="wrap section"><div id="qbox"></div></div>
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script>
+const qid = location.pathname.split('/').pop();
+async function init() {
+  await loadMe(); renderHeader('qa'); renderFooter();
+  const box = document.getElementById('qbox');
+  try {
+    const { question: q, answers } = await api('/api/questions/' + qid);
+    document.title = q.title + ' – CampusIQ';
+    const canDel = ME && (ME.id === q.user_id || ME.role === 'admin');
+    box.innerHTML = `<div class="qitem"><h2 style="color:var(--navy)">${esc(q.title)}</h2>
+      <p style="margin-top:8px">${esc(q.body || '')}</p>
+      <div class="qm">Asked by <b>${esc(q.user_name)}</b> · ${String(q.created_at).slice(0, 10)}
+      ${q.college_name ? ` · 🏛 <a href="/college/${q.college_slug}">${esc(q.college_name)}</a>` : ''}
+      ${canDel ? ` <button class="btn sm danger" style="margin-left:8px" onclick="delQ()">Delete</button>` : ''}</div></div>
+      <div class="panel"><h3>Answers (${answers.length})</h3>
+      ${answers.map(a => `<div class="answer"><div>${esc(a.body)}</div>
+        <div class="qm" style="margin-top:6px">— <b>${esc(a.user_name)}</b> · ${String(a.created_at).slice(0, 10)}
+        ${(ME && (ME.id === a.user_id || ME.role === 'admin')) ? ` <button class="btn sm danger" onclick="delA(${a.id})">Delete</button>` : ''}</div></div>`).join('') || '<p style="color:var(--mut)">No answers yet — help out!</p>'}
+      <div style="margin-top:14px">${ME ? `<div class="field"><label>Your answer</label><textarea id="ansBody" placeholder="Share what you know…"></textarea></div>
+        <button class="btn primary" onclick="postA()">Post Answer</button>`
+        : `<a class="btn primary" href="/login.html?next=${encodeURIComponent(location.pathname)}">Sign in to answer</a>`}</div></div>`;
+  } catch (e) { box.innerHTML = '<div class="empty">Question not found. <a href="/qa.html">Back to forum</a></div>'; }
+}
+async function postA() {
+  const body = ansBody.value.trim(); if (!body) return alert('Write an answer first.');
+  await api(`/api/questions/${qid}/answers`, { method: 'POST', body: JSON.stringify({ body }) });
+  location.reload();
+}
+async function delQ() { if (!confirm('Delete this question and all answers?')) return; await api('/api/questions/' + qid, { method: 'DELETE' }); location.href = '/qa.html'; }
+async function delA(id) { if (!confirm('Delete this answer?')) return; await api('/api/answers/' + id, { method: 'DELETE' }); location.reload(); }
+init();
+</script>
+</body>
+</html>

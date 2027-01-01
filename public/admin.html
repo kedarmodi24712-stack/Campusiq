@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Admin.">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Panel – CampusIQ</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div id="site-header"></div>
+<div class="wrap section">
+  <div class="sec-head"><h2><span class="bar"></span>🛠 Admin – Manage Colleges</h2>
+    <span><input id="aq" placeholder="Search…" style="border:1px solid var(--line);border-radius:8px;padding:8px" oninput="adminSearch()">
+    <button class="btn primary" onclick="openModal()">+ Add College</button></span></div>
+  <div id="adminBox"></div>
+  <div class="sec-head" style="margin-top:22px"><h2><span class="bar"></span>📩 Contact Messages</h2><button class="btn sm" onclick="loadMsgs()">↻ Refresh</button></div>
+  <div id="msgBox"></div>
+</div>
+<div class="modal" id="modal"><div class="box">
+  <h2 id="mTitle">Add College</h2>
+  <div class="err" id="merr"></div>
+  <input type="hidden" id="mId">
+  <div class="frow">
+    <div class="field"><label>College / University name *</label><input id="mName"></div>
+    <div class="field"><label>Website</label><input id="mWeb" placeholder="https://…"></div>
+  </div>
+  <div class="frow">
+    <div class="field"><label>City</label><input id="mCity"></div>
+    <div class="field"><label>State</label><input id="mState"></div>
+  </div>
+  <div class="frow">
+    <div class="field"><label>Country</label><input id="mCountry" value="India"></div>
+    <div class="field"><label>Region</label><select id="mRegion"><option value="india">India</option><option value="usa">USA</option><option value="uk">UK</option><option value="australia">Australia</option><option value="uae">UAE</option></select></div>
+  </div>
+  <div class="frow">
+    <div class="field"><label>Tier</label><select id="mTier"><option value="1">Tier 1 – Elite</option><option value="2" selected>Tier 2</option><option value="3">Tier 3</option></select></div>
+    <div class="field"><label>Streams</label><select id="mStreams"><option value="science">Science</option><option value="commerce">Commerce</option><option value="both">Both</option></select></div>
+  </div>
+  <div class="frow">
+    <div class="field"><label>Fees display (e.g. ₹2.5 L/yr*)</label><input id="mFeeD"></div>
+    <div class="field"><label>Fees INR/year (number, for sorting)</label><input id="mFee" type="number" value="0"></div>
+  </div>
+  <div class="frow">
+    <div class="field"><label>Rating (0–5)</label><input id="mRating" type="number" step="0.1" value="4.0"></div>
+    <div class="field"><label>Entrance exams (comma separated)</label><input id="mExams"></div>
+  </div>
+  <div class="field"><label>Courses (one per line: Name · Duration · Exam)</label><textarea id="mCourses" placeholder="B.Tech CSE · 4 yrs · JEE Main"></textarea></div>
+  <div class="field"><label>About</label><textarea id="mAbout"></textarea></div>
+  <div class="field"><label>Highlights (one per line)</label><textarea id="mHigh"></textarea></div>
+  <div class="field"><label>Placements (one per line)</label><textarea id="mPlace"></textarea></div>
+  <label style="font-size:13.5px"><input type="checkbox" id="mFeat"> Featured on homepage</label>
+  <div style="margin-top:14px;display:flex;gap:8px">
+    <button class="btn primary" onclick="saveCollege()">Save</button>
+    <button class="btn" onclick="closeModal()">Cancel</button>
+  </div>
+</div></div>
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

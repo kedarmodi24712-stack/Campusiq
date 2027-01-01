@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Student Q&A forum: ask about cutoffs, admissions, JEE, NEET, CUET, SAT & colleges.">
+<meta name="theme-color" content="#0b2a4a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusIQ">
+<meta name="twitter:card" content="summary">
+<title>Q&A Forum – CampusIQ</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div id="site-header"></div>
+<div class="wrap section">
+  <div class="sec-head"><h2><span class="bar"></span>❓ Student Q&A Forum</h2><button class="btn primary" onclick="toggleAsk()">+ Ask a Question</button></div>
+  <div class="panel" id="askBox" style="display:none">
+    <h3>Ask the community</h3>
+    <div class="err" id="qerr"></div>
+    <div class="field"><label>Question title *</label><input id="qTitle" placeholder="e.g. 92 percentile in JEE Main — which NIT can I get?"></div>
+    <div class="field"><label>Details (optional)</label><textarea id="qBody" placeholder="Your scores, category, budget, preferences…"></textarea></div>
+    <div class="field"><label>Related college (optional)</label><select id="qCollege"><option value="">— General question —</option></select></div>
+    <button class="btn primary" onclick="postQ()">Post Question</button>
+  </div>
+  <div class="field" style="max-width:420px"><input id="qSearch" placeholder="🔍 Search questions…" oninput="renderQs()"></div>
+  <div id="qlist"></div>
+</div>
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script src="/js/qa.js"></script>
+</body>
+</html>
