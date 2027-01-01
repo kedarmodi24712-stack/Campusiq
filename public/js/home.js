@@ -68,7 +68,9 @@ async function fetchColleges(reset) {
   if (reset) box.innerHTML = '';
   document.getElementById('moreBtn').style.display = (tiers.length * regions.length > 1 || all.length < LIM) ? 'none' : '';
   if (reset && !all.length) box.innerHTML = '<div class="empty">No colleges match these filters. Try widening your search.</div>';
-  box.insertAdjacentHTML('beforeend', all.map(c => cardHTML(c, savedIds)).join(''));
+  let html = '';
+  all.forEach((c, i) => { html += cardHTML(c, savedIds); if ((i + 1) % 8 === 0) html += '<div class="card ad-card"><div class="ad-slot" data-ad="infeed"></div></div>'; });
+  box.insertAdjacentHTML('beforeend', html);
   [...box.children].forEach((el, i) => el.style.setProperty('--d', ((i % LIM) * 45) + 'ms'));
 }
 

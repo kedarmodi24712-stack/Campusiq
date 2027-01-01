@@ -16,6 +16,33 @@ function trackEvent(name, params = {}) {
   gtag('js', new Date());
   gtag('config', GA_MEASUREMENT_ID);
 })();
+/* AdSense — paste your IDs after Google approves you (see LAUNCH-GUIDE Step 6). */
+/* 1) Create ad units in AdSense → 2) paste client + slot IDs below → 3) redeploy. */
+const ADSENSE_CLIENT = ''; // e.g. 'ca-pub-1234567890123456'
+const AD_SLOTS = { leaderboard: '', sidebar: '', infeed: '' }; // e.g. { leaderboard: '1234567890', ... }
+(function initAds() {
+  if (!ADSENSE_CLIENT) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
+  s.crossOrigin = 'anonymous';
+  document.head.appendChild(s);
+})();
+function hydrateAds(root) {
+  if (!ADSENSE_CLIENT) return;
+  (root || document).querySelectorAll('.ad-slot[data-ad]:not([data-done])').forEach(el => {
+    const slot = AD_SLOTS[el.dataset.ad];
+    if (!slot) return;
+    el.dataset.done = '1';
+    el.classList.add('live');
+    const card = el.closest('.ad-card');
+    if (card) card.classList.add('live');
+    el.innerHTML = '<span class="ad-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="' + ADSENSE_CLIENT + '" data-ad-slot="' + slot + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ads blocked */ }
+  });
+}
+new MutationObserver(() => hydrateAds()).observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener('DOMContentLoaded', () => hydrateAds());
 const REGIONS = { india: 'India', usa: 'USA', uk: 'UK', australia: 'Australia', uae: 'UAE' };
 const TIER_LABEL = { 1: 'Tier 1', 2: 'Tier 2', 3: 'Tier 3' };
 const STREAM_LABEL = { science: 'Science', commerce: 'Commerce', both: 'Science + Commerce' };
@@ -85,7 +112,7 @@ function renderFooter() {
         <a href="/?region=australia">Universities in Australia</a><a href="/?region=uae">Universities in UAE</a></div>
       <div><h4>Account</h4>
         <a href="/login.html">Sign in</a><a href="/signup.html">Create account</a>
-        <a href="/admin.html">Admin panel</a><a href="/contact.html">Contact us</a></div>
+        <a href="/admin.html">Admin panel</a><a href="/contact.html">Contact us</a><a href="/about.html">About us</a><a href="/privacy.html">Privacy Policy</a></div>
     </div>
     <div class="copy">CampusIQ is a student guidance demo. Fees, cutoffs &amp; salaries marked * are indicative planning estimates — always verify on the official college website. Demo logins: admin@campusiq.in / admin123 · student@demo.in / demo123</div>
   </div></div>
