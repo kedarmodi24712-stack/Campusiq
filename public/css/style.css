@@ -309,3 +309,10 @@ html{scroll-behavior:smooth}
   .grid .card,.ticker-track,.blob,#masterBtn,.skl{animation:none}
   .card:hover,.btn:hover{transform:none}
 }
+
+/* AdSense slots (invisible until IDs are configured) */
+.ad-slot{display:none;margin:14px auto;max-width:100%}
+.ad-slot.live{display:block;background:rgba(0,0,0,.02);border:1px dashed var(--line);border-radius:10px;padding:6px;min-height:90px}
+.ad-label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);text-align:center;margin-bottom:4px}
+.ad-card,.ad-card.live{display:none}
+div.ad-card.live{display:block}
